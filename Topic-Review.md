@@ -156,12 +156,12 @@ end
 Let's go outside of the spec and define a method that returns all of the users over 30 who donated to a specific category and how much they donated. 
 
 ```ruby
-def users_over_30_who_fund_life
+def users_over_30_who_fund_music
   'SELECT users.name, SUM(pledges.amount)
   FROM users 
   JOIN pledges ON pledges.user_id = users.id
   JOIN projects ON pledges.project_id = projects.id
-  WHERE users.age >= 30 AND projects.category = "life"
+  WHERE users.age >= 30 AND projects.category = "music"
   GROUP BY users.name'
 end
 ```
