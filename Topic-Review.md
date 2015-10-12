@@ -112,7 +112,7 @@ INSERT INTO pledges(amount, user_id, project_id) VALUES
 + However, all of the data that we want isn't contained in a single table. We have three different tables which relate to each other using primary/foreign keys. 
 + For this to work , we'll need to JOIN our tables together in our SELECT statements on the common value.
 
-#### First Test
+#### Selecting Titles and Pledge Amounts
 
 Let's look at the first example: `selects_the_titles_of_all_projects_and_their_pledge_amounts` We can join the projects table with the pledges table because each pledge has a column for `project_id`.
 
@@ -130,3 +130,23 @@ Let's break this down.
 + In this case, we're collecting data from `projects JOIN pledges ON projects.id = pledges.project_id` - this essentially allows us to treat two separate tables as one. 
 + Our `GROUP BY` clause tells us how to sum up our values. Without specifying a `GROUP BY`, we'll simply be given the sum of ALL of the pledges, regardless of what project they're associated with. 
 + We could group by project.id or project.title since both are unique - in this case, we'll group by title because the spec wants the results in alphabetical order. 
+
+#### Selecting Titles Where the Funding Goal is Met
+
++ Here, we want the titles and surplus-pledge amount of any projects that have reached their funding goal. 
+
+```ruby
+def selects_the_titles_of_all_projects_that_have_met_their_funding_goal
+  " SELECT projects.title, projects.funding_goal - sum(pledges.amount) AS total 
+    FROM projects 
+    JOIN pledges
+    ON projects.id = pledges.project_id
+    GROUP BY projects.title
+    HAVING total <=  0;"
+end
+```
+
++ The basic structure is the same - we have a `SELECT`, `JOIN`, and `GROUP` statement. 
++ We also want to select the different between the funding goal and the sum of pledges. 
++ We can alias this amount (here we call it "total") to make it easier to reference again
++ Lastly, we add a `HAVING` clause to limit our results to only those with a total greater than or equal to 0. 
