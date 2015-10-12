@@ -150,3 +150,20 @@ end
 + We also want to select the different between the funding goal and the sum of pledges. 
 + We can alias this amount (here we call it "total") to make it easier to reference again
 + Lastly, we add a `HAVING` clause to limit our results to only those with a total greater than or equal to 0. 
+
+## BONUS - Defining our Own Method
+
+Let's go outside of the spec and define a method that returns all of the users over 30 who donated to a specific category and how much they donated. 
+
+```ruby
+def users_over_30_who_fund_life
+  'SELECT users.name, SUM(pledges.amount)
+  FROM users 
+  JOIN pledges ON pledges.user_id = users.id
+  JOIN projects ON pledges.project_id = projects.id
+  WHERE users.age >= 30 AND projects.category = "life"
+  GROUP BY users.name'
+end
+```
+
+This is the same deal as the others - here, we need to join both the pledges table and the projects table since we need data from all three tables. 
