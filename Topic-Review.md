@@ -106,4 +106,27 @@ INSERT INTO pledges(amount, user_id, project_id) VALUES
    (100, 12, 1);
 ```
 
+### Intro
 
++ Now that we have data created, we can write SELECT statements to access it. 
++ However, all of the data that we want isn't contained in a single table. We have three different tables which relate to each other using primary/foreign keys. 
++ For this to work , we'll need to JOIN our tables together in our SELECT statements on the common value.
+
+#### First Test
+
+Let's look at the first example: `selects_the_titles_of_all_projects_and_their_pledge_amounts` We can join the projects table with the pledges table because each pledge has a column for `project_id`.
+
+```ruby
+
+def selects_the_titles_of_all_projects_and_their_pledge_amounts
+  "SELECT projects.title, SUM(pledges.amount) FROM projects JOIN pledges ON projects.id = pledges.project_id GROUP BY projects.title"
+end
+``` 
+
+Let's break this down. 
+
++ `SELECT` kicks off our select statement, followed by the data we want to return (in this case, title of projects and the sum of their pledge amounts). 
++ FROM identifies the table or tables we want to collect data from. We can only specify one table, but using a JOIN statement, we can combine two or more tables into one. 
++ In this case, we're collecting data from `projects JOIN pledges ON projects.id = pledges.project_id` - this essentially allows us to treat two separate tables as one. 
++ Our `GROUP BY` clause tells us how to sum up our values. Without specifying a `GROUP BY`, we'll simply be given the sum of ALL of the pledges, regardless of what project they're associated with. 
++ We could group by project.id or project.title since both are unique - in this case, we'll group by title because the spec wants the results in alphabetical order. 
